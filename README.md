@@ -1,7 +1,23 @@
-# NLP-Hidden-Markov-Models
+# Hidden Markov Model POS Tagger
 
-When I originally tested my POS tagger, I inputted the observations by taking all of the tokens in 
-    nltk.corpus.brown.tagged_sents(tagset='universal')[10150:10153]
-and putting them in a list and putting that into the viterbi function. This resulted in an accuracy of .34. I realized it was so low because when I was training my model, I was training by each sentence, so there were no (or very few) cases in which any token came after "." in the sentence. This distorted the probabilities. After this, I tried running sentence 10150 through 10152 of the corpus individually, and I received accuracy scores of .92, .89, and 1, respectively. 
+## Summary
+Implemented a hidden Markov model for part-of-speech tagging using transition and emission probabilities and the Viterbi decoding algorithm, with experiments on the NLTK Brown corpus.
 
-In sentence 10151, the tagger predicted that "face-to-face" was a noun. It is a compound word that can be used like a noun in some cases depending (which can depend on dialect). It also predicted that "one" is a number in the context of "one another" being written. The model doesn't recognize when two words are put together to convey one meaning. In sentence 10150, it predicted coming to be a noun, but the previous word was "those", and it's much more common to see nouns word "those" than verbs. Other than that the model seemed to do a good job of assigning weights to the probability of transitioning between states and the probability of those states given the observations.
+## Methodology
+The model estimates probabilities of transitions between grammatical tags and emissions of observed words given tags. Viterbi decoding selects the most likely tag sequence for a sentence.
+
+## Evaluation
+The original experiment obtained 0.34 accuracy when three sentences were concatenated into a single observation sequence. Decoding the same sentences separately yielded reported accuracies of 0.92, 0.89, and 1.00, illustrating the importance of respecting sentence boundaries.
+
+These are individual example results, not corpus-wide test accuracy.
+
+## Repository structure
+- `hmm.py`: HMM implementation
+- `viterbi.py`: sequence decoding
+- `test_hmm.py`: tests
+
+## Limitations
+Local transition and emission probabilities can struggle with compound expressions, ambiguous words, and context-dependent grammatical roles.
+
+## Technologies
+Python, NLTK, hidden Markov models, dynamic programming.
